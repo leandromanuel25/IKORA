@@ -1,0 +1,1 @@
+$("#saveSettings").onclick=()=>toast("Preferências guardadas neste navegador (demo).");

@@ -1,0 +1,1 @@
+const p=[["TR-001","IK-2026-001","12 Dez 2026","170.000 Kz","17.000 Kz","Confirmada"],["TR-002","IK-2026-002","13 Dez 2026","110.000 Kz","11.000 Kz","Pendente"],["TR-003","IK-2026-003","14 Dez 2026","220.000 Kz","22.000 Kz","Confirmada"]];$("#paymentsRows").innerHTML=p.map(x=>`<tr>${x.map((v,i)=>`<td>${i===5?statusPill(v):v}</td>`).join("")}</tr>`).join("");

@@ -1,0 +1,1 @@
+$("#exportReport").onclick=()=>{const csv="Indicador,Valor\nAlojamentos activos,8\nReservas no período,38\nNovos parceiros,3\nSatisfação média,4.7";const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="ikora-relatorio-demonstracao.csv";a.click();URL.revokeObjectURL(a.href);toast("Resumo CSV gerado.")};

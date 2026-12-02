@@ -1,0 +1,66 @@
+ÍKORA — Protótipo UX/UI interactivo v1
+================================================
+
+COMO ABRIR
+1. Extraia o ZIP.
+2. Abra a pasta IKORA_Prototipo_UXUI_v1.
+3. Faça duplo clique em index.html para abrir no navegador.
+
+PARA WAMPSERVER
+1. Copie a pasta para C:\wamp64\www\ (ou a pasta www da sua instalação).
+2. Inicie Apache no WampServer.
+3. Abra http://localhost/IKORA_Prototipo_UXUI_v1/
+
+O QUE ESTÁ INCLUÍDO
+- Página inicial e navegação.
+- Listagem de casas com filtros demonstrativos.
+- Página de hotéis.
+- Catálogo de serviços com modais de demonstração.
+- Área de cliente demonstrativa.
+- Área de parceiro e painel administrativo demonstrativos.
+- Aprovação/rejeição de anúncios apenas em memória no navegador.
+- Logótipo fornecido pelo projecto.
+
+NOTAS IMPORTANTES
+- Os alojamentos, hotéis, preços, parceiros e indicadores são fictícios.
+- Não existe backend, base de dados, autenticação real, pagamento ou reserva real.
+- As acções de aprovação são apenas demonstrações visuais e não publicam anúncios.
+- Algumas fotografias de ambiente são carregadas de URLs externos (requerem internet).
+- Paleta visual baseada no logótipo: azul-marinho e bordô/vermelho, com branco e neutros.
+
+Esta é uma primeira versão para validação visual e de navegação, não uma versão de produção.
+
+
+PAINEL ADMINISTRATIVO FRONTEND — ÍKORA
+======================================
+Aceder ao painel:
+- Abra admin/login.html no navegador.
+- Credenciais demonstrativas: admin@ikora.ao / ikora-demo.
+- Depois do login demonstrativo, o painel abre em admin/dashboard.html.
+
+Páginas independentes:
+- admin/login.html
+- admin/dashboard.html
+- admin/alojamentos.html
+- admin/aprovacoes.html
+- admin/reservas.html
+- admin/clientes.html
+- admin/proprietarios.html
+- admin/pagamentos.html
+- admin/avaliacoes.html
+- admin/relatorios.html
+- admin/notificacoes.html
+- admin/configuracoes.html
+
+Organização:
+- admin/css/admin.css: estilos do painel.
+- admin/js/admin.js: funções comuns e dados demonstrativos.
+- admin/js/<pagina>.js: interacções específicas de cada página.
+- As páginas são HTML separados e partilham apenas o CSS e scripts comuns.
+
+IMPORTANTE SOBRE SEGURANÇA:
+Esta entrega é exclusivamente frontend. O login usa credenciais de demonstração e sessionStorage,
+que podem ser contornados por qualquer pessoa com acesso ao navegador. Não é autenticação real
+e não protege dados nem páginas. Não colocar dados reais, credenciais reais ou pagamentos.
+A autenticação, permissões e protecção efectiva terão de ser implementadas no servidor numa fase
+posterior. As decisões de aprovação ficam guardadas apenas no armazenamento local do navegador.

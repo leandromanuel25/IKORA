@@ -1,0 +1,1 @@
+const filter=$("#approvalFilter"),search=$("#searchApprovals");function draw(){renderApprovals("#approvalRows",filter.value);const q=search.value.toLowerCase();document.querySelectorAll("#approvalRows tr").forEach(tr=>{tr.style.display=tr.innerText.toLowerCase().includes(q)?"":"none"})}filter.onchange=draw;search.oninput=draw;draw();

@@ -1,0 +1,33 @@
+ÍKORA — PACOTE DE PREPARAÇÃO SUPABASE
+====================================
+
+ESTRUTURA
+- IKORA_FRONTEND/: frontend original preservado (HTML/CSS/JS e painel admin).
+- js/supabase-config.js: inserir Project URL e Publishable key.
+- js/supabase-client.js: cliente Supabase v2 pronto para importar em módulos JavaScript.
+- supabase/schema-inicial.sql: esquema inicial para perfis, alojamentos, fotografias e reservas, com RLS.
+
+PASSO 1 — CONFIGURAR CHAVES
+Abra IKORA_FRONTEND/js/supabase-config.js e substitua: 
+COLOQUE_AQUI_A_PROJECT_URL pela Project URL do Supabase;
+COLOQUE_AQUI_A_PUBLISHABLE_KEY pela chave Publishable (sb_publishable_...).
+Nunca coloque sb_secret ou service_role em ficheiros frontend, GitHub ou Vercel.
+
+PASSO 2 — CRIAR TABELAS
+No Supabase: SQL Editor > New query. Abra supabase/schema-inicial.sql, copie todo o conteúdo, cole no editor e execute.
+Antes de executar num projecto que já tenha dados importantes, confirme as tabelas existentes. O script usa CREATE IF NOT EXISTS, mas recria triggers e políticas com os nomes indicados.
+
+PASSO 3 — URLS DE AUTENTICAÇÃO
+Supabase > Authentication > URL Configuration. Configure Site URL com o domínio publicado (durante testes pode usar o domínio Vercel) e adicione os URLs de redireccionamento locais e de produção que realmente utilizar.
+
+IMPORTANTE — ESTADO DESTA ENTREGA
+Este pacote preserva o frontend original e adiciona a base de configuração e o SQL inicial. Não significa que todos os botões, formulários, reservas ou painéis estejam já ligados à base de dados. A autenticação e cada módulo precisam de integração e testes específicos antes de aceitar utilizadores reais.
+
+ADMINISTRADOR
+Novos registos recebem role=client. Não existe auto-registo de administrador. Depois de criar a conta do responsável, o papel admin deve ser atribuído manualmente e com controlo no SQL Editor do Supabase. Nunca permita que o utilizador escolha admin no formulário público.
+
+SEGURANÇA
+- Não partilhe passwords, tokens ou chaves secretas.
+- A Publishable key pode estar no frontend; a secret/service_role nunca.
+- Teste as políticas RLS com contas diferentes antes da publicação.
+- Pagamentos reais exigem integração server-side e validação do fornecedor; não guardar dados de cartões.
